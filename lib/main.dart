@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:spendless_app/design_system/colors/app_colors.dart';
 import 'package:spendless_app/design_system/themes/app_theme.dart';
 import 'package:spendless_app/design_system/type/app_typography.dart';
+import 'package:spendless_app/features/auth/presentation/register_page.dart';
+import 'package:spendless_app/features/auth/presentation/main_widgets/custom_select_item.dart';
+import 'package:spendless_app/features/auth/presentation/main_widgets/custom_text_field.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,52 +13,78 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      // theme: ThemeData(
-      //   // This is the theme of your application.
-      //   //
-      //   // TRY THIS: Try running your application with "flutter run". You'll see
-      //   // the application has a purple toolbar. Then, without quitting the app,
-      //   // try changing the seedColor in the colorScheme below to Colors.green
-      //   // and then invoke "hot reload" (save your changes or press the "hot
-      //   // reload" button in a Flutter-supported IDE, or press "r" if you used
-      //   // the command line to start the app).
-      //   //
-      //   // Notice that the counter didn't reset back to zero; the application
-      //   // state is not lost during the reload. To reset the state, use hot
-      //   // restart instead.
-      //   //
-      //   // This works for code too, not just values: Most code changes can be
-      //   // tested with just a hot reload.
-      //   colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      // ),
       theme: buildLightTheme(),
-      home: const HomePage(),
+      home: const RegisterPage(),
     );
   }
 }
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+// class HomePage extends StatelessWidget {
+//   const HomePage({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).extension<AppColors>()!;
-    final typo = Theme.of(context).extension<AppTypography>()!;
-    return Scaffold(
-      body: Center(
-        child: Container(
-          width: 250,
-          height: 250,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: colors.primaryContainer),
-          child: Text("Hello", style: typo.displayLarge),
-        ),
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     final colors = Theme.of(context).extension<AppColors>()!;
+//     return Scaffold(
+//       body: Center(
+//         child: GestureDetector(
+//           onTap: () {
+//             Navigator.push(context, MaterialPageRoute(builder: (context) {
+//               return RegisterPage();
+//             },));
+//           },
+//           child: Container(
+//             width: 250,
+//             height: 250,
+//             alignment: Alignment.center,
+//             decoration: BoxDecoration(color: colors.onError),
+//             child: CustomSelect<String>(
+//               label: 'Select',
+//               placeholder: 'Choose option',
+//               items: const [
+//                 CustomSelectItem(
+//                   value: 'entertainment',
+//                   label: 'Entertainment',
+//                   icon: Icon(Icons.movie, size: 20),
+//                 ),
+//                 CustomSelectItem(
+//                   value: 'food',
+//                   label: 'Food & Groceries',
+//                   icon: Icon(Icons.restaurant, size: 20),
+//                 ),
+//                 CustomSelectItem(
+//                   value: 'health',
+//                   label: 'Health & Wellness',
+//                   icon: Icon(Icons.favorite, size: 20),
+//                 ),
+//                 CustomSelectItem(
+//                   value: 'health',
+//                   label: 'Health & Wellness',
+//                   icon: Icon(Icons.favorite, size: 20),
+//                 ),
+//                 CustomSelectItem(
+//                   value: 'health',
+//                   label: 'Health & Wellness',
+//                   icon: Icon(Icons.favorite, size: 20),
+//                 ),
+//                 CustomSelectItem(
+//                   value: 'health',
+//                   label: 'Health & Wellness',
+//                   icon: Icon(Icons.favorite, size: 20),
+//                 ),
+//               ],
+//               selectedValue: 'entertainment',
+//               onChanged: (value) {
+                
+//               },
+//             ),
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }
